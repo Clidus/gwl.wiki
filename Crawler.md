@@ -3,3 +3,11 @@
 Giant Bomb say...
 
 > We restrict the number of requests made per user/hour. We officially support 200 requests per resource, per hour. In addition, we implement velocity detection to prevent malicious use. If too many requests are made per second, you may receive temporary blocks to resources. These features are included to help keep the API healthy for all of our users. If you have a question regarding rate limiting, please comment in our API Developer forum. It is suggested that you cache responses in your app to prevent duplicated requests from making unique requests.
+
+# Update
+
+The updater requests 100 games from the "Games" API resource and logs the returned json into the `apiLog` table. This is run every 5 minutes (12 times an hour, 288 times a day). At the time of writing there are 49,361 games in the Giant Bomb database, requiring 494 requests to update every game. This means the entire database is updated every 2 days. This process could be run much faster under the current rate limits, but we prefer to be good citizens.
+
+URL: /cron/update
+Crontab: `1*/5 * * * * cd /var/www/html/gwl/cron/ && python3 updateGameCache.py >> output_logs.op`
+
