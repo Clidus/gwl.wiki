@@ -8,6 +8,7 @@ Giant Bomb say...
 
 The updater requests 100 games from the "Games" API resource and logs the returned json into the `apiLog` table. This is run every 5 minutes (12 times an hour, 288 times a day). At the time of writing there are 49,361 games in the Giant Bomb database, requiring 494 requests to update every game. This means the entire database is updated every 2 days. This process could be run much faster under the current rate limits, but we prefer to be good citizens.
 
-URL: /cron/update  
+This task can be scheduled in crontab using the provided python script.
+
 Crontab: `1*/5 * * * * cd /var/www/html/gwl/cron/ && python3 updateGameCache.py >> output_logs.op`
 
