@@ -1,1 +1,1 @@
-Welcome to the gwl wiki!
+Welcome to the wiki!
